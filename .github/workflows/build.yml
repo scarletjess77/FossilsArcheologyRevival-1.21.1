@@ -15,6 +15,9 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Skip the unused Fabric repository
+        run: sed -i '/maven\.ladysnake\.org/d' build.gradle
+
       - name: Build NeoForge jar
         run: ./gradlew :neoforge:build --stacktrace
 
